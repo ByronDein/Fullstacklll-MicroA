@@ -25,6 +25,7 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         if (rolRepository.count() > 0) {
             System.out.println("Datos de usuarios ya existen. No se reinicializa la base.");
+            asegurarAdministrador();
             return;
         }
 
@@ -72,5 +73,27 @@ public class DataInitializer implements CommandLineRunner {
         usuarioRepository.save(u3);
 
         System.out.println("Datos de usuarios inicializados con exito.");
+    }
+
+    // Si la base ya tenia datos (por ejemplo en Oracle Cloud), se asegura que exista el administrador
+    // de prueba byron@foro.cl para poder usar las pantallas de administracion.
+    private void asegurarAdministrador() {
+        String correo = "byron@foro.cl";
+        if (usuarioRepository.existsByCorreo(correo)) {
+            return;
+        }
+        Rol rolAdmin = rolRepository.findByNombre("ADMIN").orElse(null);
+        if (rolAdmin == null) {
+            return;
+        }
+        Usuario admin = new Usuario();
+        admin.setNombre("Byron Gonzalez");
+        admin.setCorreo(correo);
+        admin.setClave(new BCryptPasswordEncoder().encode("admin123"));
+        admin.setBiografia("Administrador del foro");
+        admin.setFechaRegistro(LocalDate.now());
+        admin.setRol(rolAdmin);
+        usuarioRepository.save(admin);
+        System.out.println("Administrador " + correo + " creado.");
     }
 }
