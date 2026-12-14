@@ -40,6 +40,9 @@ public class Usuario {
     @Column(name = "clave")
     private String clave;
 
+    @Column(name = "biografia", length = 300)
+    private String biografia;
+
     @Column(name = "activo")
     private boolean activo = true;
 
@@ -64,6 +67,10 @@ public class Usuario {
 
     public String getClave() {
         return clave;
+    }
+
+    public String getBiografia() {
+        return biografia;
     }
 
     public boolean isActivo() {
@@ -92,6 +99,10 @@ public class Usuario {
 
     public void setClave(String clave) {
         this.clave = clave;
+    }
+
+    public void setBiografia(String biografia) {
+        this.biografia = biografia;
     }
 
     public void setActivo(boolean activo) {

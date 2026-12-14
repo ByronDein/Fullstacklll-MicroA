@@ -19,6 +19,7 @@ CREATE TABLE usuarios (
     nombre         VARCHAR2(255) NOT NULL,
     correo         VARCHAR2(255) NOT NULL,
     clave          VARCHAR2(255) NOT NULL,
+    biografia      VARCHAR2(300),
     activo         NUMBER(1) DEFAULT 1 NOT NULL,
     fecha_registro DATE,
     rol_id         NUMBER NOT NULL,

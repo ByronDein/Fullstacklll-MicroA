@@ -78,6 +78,9 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuarioExistente.setNombre(usuarioActualizado.getNombre());
         usuarioExistente.setCorreo(usuarioActualizado.getCorreo());
         usuarioExistente.setActivo(usuarioActualizado.isActivo());
+        if (usuarioActualizado.getBiografia() != null) {
+            usuarioExistente.setBiografia(usuarioActualizado.getBiografia());
+        }
 
         // la clave y el rol solo se cambian si vienen en el body
         if (usuarioActualizado.getClave() != null && !usuarioActualizado.getClave().isBlank()) {
